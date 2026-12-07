@@ -147,81 +147,136 @@ Falta probarlos en una Mac; si algo se ve distinto ahí, abre un issue.
 
 ## English
 
-Shader for **OBS Studio** inspired by late-70s superhero movie credits: blue letters leave open-shutter light streaks toward the camera, over a moving starfield. The English files are in `en/`: `flying-titles.shader` and its `intro-control.lua`. They share the code and parameter names with the Spanish files, so you can switch languages without losing your settings.
+![Opening credits: the letters arrive, a reading pause, and the streak shoots toward the camera](images/creditos-iniciales.gif)
+
+<sub>Approximate simulation of `en/flying-titles-hollow.shader` with hollow text in Barlow. In OBS the grain and the glow vary a little.</sub>
+
+Shader for **OBS Studio** inspired by the credits of late-70s superhero movies: blue chrome letters that leave light streaks toward the camera, like an animation camera with an open shutter, over a moving starfield.
 
 ### Requirements
 
 - OBS Studio
 - [obs-shaderfilter](https://github.com/exeldro/obs-shaderfilter) plugin
 
-### Setup
+### Installation
 
-1. Make a separate scene, for example "Credits", with your text (text source or PNG with transparency). Bold capitals look best.
+1. Make a separate scene, for example "Credits", with your text (text source or PNG with transparency). Thick capital letters look best.
 2. Add the "Credits" scene inside your main scene.
 3. Right-click the nested scene → **Filters** → **+** → **User-defined shader**.
-4. Enable **Load shader text from file** and pick `en/flying-titles.shader`.
+4. Turn on **Load shader text from file** and pick `en/flying-titles.shader`.
 
-**Why a nested scene and not the text itself:** the filter only draws inside the area of the source it is applied to. On the text source, the streaks and stars get clipped to the text box.
+**Why a nested scene and not the text itself:** the filter only draws inside the area of the source it is applied to. If you put it on the text source, the extrusion and the stars get clipped to the text box.
+
+For several credits in a row, make one scene per credit or change the text between plays.
+
+The English version is in the `en/` folder (`flying-titles.shader`, `flying-titles-r4.shader`, `flying-titles-hollow.shader` and their `intro-control.lua`); the Spanish originals (`titulos-voladores*.shader`) are in the root. They share the code and the parameter names, so you can switch languages without losing your settings.
 
 ### Effects
 
-Pick one in the **Effect** select. Percentages refer to the *Progress* slider.
+Pick one in the **Effect** select. The percentages are of the *Progress* slider.
 
-| Progress | Opening credits | Closing credits |
-|---|---|---|
-| 3–30 % | Letters arrive clean from the vanishing point | Letters arrive from behind the camera with the streak ahead of them; it cuts off on arrival |
-| 30–50 % | Reading pause (until 80 % minus the extrusion time) | Reading pause |
-| 50–80 % | The streak shoots toward the camera and passes it (slightly above by default). It lasts half a second, 1 or 2 seconds (*Time before letters follow the extrusion*) | They recede clean… |
-| 80–97 % | Right as the streak peaks, the letters leave after it, already moving, with no pause | …and three quarters of the way they blur from blue to orange and back to blue, going out before the vanishing point |
+**Opening credits**
 
-**Emblem:** born at the center with streaks toward the viewer from the first frame, it advances until it fills the frame, then fades out.
+| Progress | What happens |
+|---|---|
+| 3–30 % | The letters arrive clean from the vanishing point, with no streak |
+| 30 % – … | Reading pause |
+| … – 80 % | The streak shoots toward the camera and passes it (by default it goes slightly above). It lasts what you set in *Time before letters follow the extrusion*: half a second, 1 or 2 seconds |
+| 80–97 % | Right as the streak peaks, the letters leave after it, already moving, with no pause |
 
-If you give it a multicolor shield or logo (a PNG with transparency), every border between two colors counts as an edge too: each colored shape (say the yellow and the red) is extruded on its own, and the light, streak, edges and halo take the color of each shape instead of blue. This only happens in Emblem mode and in `flying-titles.shader`; the credits stay blue.
+The letters always start leaving at 80 %. If you shorten the extrusion time, the reading pause lasts longer; if you want the whole sequence to be shorter, lower the *Sequence duration* too.
+
+**Closing credits**
+
+| Progress | What happens |
+|---|---|
+| 3–30 % | The letters arrive from behind the camera with the streak ahead of them; the streak cuts off sharply when they arrive |
+| 30–50 % | Reading pause |
+| 50–97 % | They recede clean; three quarters of the way they blur, going from blue to orange and back to blue, and go out before reaching the vanishing point |
+
+**Emblem**
+
+| Progress | What happens |
+|---|---|
+| 3–97 % | It is born at the centre with streaks toward the viewer from the first instant and advances until it fills the frame before fading out |
+
+If you give it a multicolour shield or logo (a PNG with transparency), every border between two colours counts as an edge too: each coloured shape (say the yellow and the red) is extruded on its own, and the light, the streak, the edges and the halo take the colour of each shape instead of blue. This only happens in Emblem mode and in `en/flying-titles.shader`; the credits stay blue.
 
 ### Styles
 
 | Style | Look |
 |---|---|
-| **Kodalith** (default) | As in the film. R/Greenberg stacked a Kodalith negative and positive of the letter with a blue gel in between, so light only came through the **outline**. With the shutter open that light built up: edges running along the motion leave bright lines and crossing edges faint sheets. The shader builds the outline from solid text. |
-| **Solid chrome** | Filled letter with a chrome bevel and a translucent volume. |
+| **Kodalith** (default) | As in the film. R/Greenberg stacked a Kodalith negative and positive of the letter with a blue gel in between, so light only came through the **outline**. With the shutter open that light built up: edges running along the motion leave bright lines and crossing edges faint sheets. The shader builds the outline from solid text alone. |
+| **Solid chrome** | Filled letter with a chrome bevel and a translucent volume behind it. |
 
-Enable **CinemaScope 2.35:1** for black bars: the original titles were anamorphic.
+Turn on **CinemaScope 2.35:1** for the black bars: the original titles were anamorphic.
 
-### Main parameters
+![Reading pause with the anamorphic flare on](images/pausa-destello.png)
+
+<sub>Reading pause with the <b>anamorphic flare</b> on (simulation).</sub>
+
+### Parameters
 
 | Parameter | Effect |
 |---|---|
 | Loop playback / Sequence duration / Progress | Automatic loop, or manual control of the sequence |
 | Vanishing point X/Y | Where the letters arrive from and recede to |
+| Effect | Opening credits, closing credits or emblem |
+| Style | Kodalith (light outline) or solid chrome |
 | Kodalith: outline width / streak exposure | Width of the light line and how much light the streak builds up |
 | Streak opacity | 0–1: how much the streak covers the text (1 = it only reads during the pause, as in the film). 1–2: the streak gets more solid and hides the stars |
 | Quality | Streak samples: Low (8), Medium (16, default) or High (32). Lower it if OBS says the encoder is overloaded |
-| Extrusion length toward camera | Streak length (0 = none; 1 or more = passes the camera) |
-| Time before letters follow the extrusion | Opening credits: how long the extrusion runs before the letters leave (half a second, 1 or 2 seconds). Letters always leave at 80 %, so a shorter extrusion means a longer reading pause; lower *Sequence duration* to shorten the whole thing |
-| Pass above (−) / below (+) | 0 = straight at the camera; negative passes above, positive below |
-| Roll when passing above/below | How much the text rolls with the streak; proportional to the bend, so none when going straight |
-| Closing: fade-out distance / blur | How far the letters recede and how much they blur |
-| color_warm / color_cool | The orange and diffuse blue of the closing-credits fade |
-| Volume brightness / Edge brightness / Letter face shadow / Chrome / Bevel / Sheen | Solid chrome style only |
-| Streak burn to white / `streak_color` | The streak leans cyan (`streak_color`) and where many lines pile up it burns nearly to white, as in the original titles. The letter face stays blue. 0 = no burn |
-| Anamorphic flare | **Optional** (off by default). A thin horizontal line like a CinemaScope lens flare: it lights up where it crosses the letters and a sweep runs along it as they arrive. Tune with *strength*, *height*, *length*, *thickness* and `flare_color` |
-| Starfield background | Off = transparent background, to overlay on something else |
+| CinemaScope 2.35:1 | Black bars at the top and bottom |
+| Horizon distance / Appear from horizon | How far away the letters arrive from (opening credits and emblem) and from what distance they start to show |
+| Extrusion length toward camera | How long the streak is (0 = no streak; 1 or more = it passes the camera) |
+| Time before letters follow the extrusion | Opening credits: how long the extrusion lasts before the letters leave (half a second, 1 second or 2 seconds) |
+| Pass above (−) / below (+) | 0 = the streak goes straight at the camera; negative passes above, positive below |
+| Roll when passing above/below | How much the text rolls with the streak; it is proportional to the bend, so going straight at the camera it does not roll |
+| Volume brightness | Chrome: how bright the translucent volume of the streak is |
+| Edge brightness / Edge width | Chrome: the bright lines where an edge of the letter lines up with the streak |
+| Letter face shadow | Chrome: how much the letter darkens behind its streak |
+| Closing: fade-out distance / blur when fading | How far the letters recede and how much they blur |
+| color_warm / color_cool | The orange and the diffuse blue they go through as they fade in the closing credits |
+| Chrome | 1 = blue chrome; 0 = keeps the text's colours |
+| color_deep / color_light | The two tones of the chrome, also used in the extrusion and the glow |
+| Chrome bevel | Thickness of the lit edge of the letters |
+| Sheen across the text | Diagonal glint running across the letters |
+| Glow | Halo around the text |
+| Streak burn to white / `streak_color` | The streak leans cyan (`streak_color`) and where many lines pile up it burns almost to white, as in the original titles. The letter face stays blue. 0 = no burn |
+| Anamorphic flare | **Optional** (off by default). A thin horizontal line, like the one from CinemaScope lenses: it lights up where it crosses the letters and a sweep runs along it as they arrive. Tune it with *strength*, *height*, *length*, *thickness* and `flare_color`. It goes well with the 2.35:1 format |
+| Starfield background | Off = transparent background, to put it over something else |
+| Star density / Star speed | How many stars there are and how fast they come closer |
 
 ### "Region 4" version (modest cards)
 
-`en/flying-titles-r4.shader` is a light version for GPUs such as the GTX 1650 Ti, especially when the same card encodes with NVENC. It uses ~25 texture reads per pixel instead of ~210: Kodalith only, 6/8/12 streak copies (**Streak copies** select) with one read each, grain that changes every frame like film grain, and a widening outline instead of a blur on the closing credits. Same effects, timings and parameter names, and `intro-control.lua` recognizes it. To lighten it further, add a **Scaling/Aspect Ratio** filter at 960×540 before the shader on the nested scene.
+`en/flying-titles-r4.shader` is a light version for GPUs such as the GTX 1650 Ti, especially when the same card encodes with NVENC. It uses ~25 texture reads per pixel instead of ~210:
+
+- Kodalith style only, no chrome.
+- The streak uses 6, 8 or 12 copies (**Streak copies** select) with one read each.
+- The grain of the streak changes every frame, like film grain, so a few copies look like many.
+- In the closing credits the outline widens instead of blurring.
+
+It has the same effects, timings and parameter names, so you can switch between the two versions without losing settings. `intro-control.lua` recognizes it too. To lighten it further, put a **Scaling/Aspect Ratio** filter at 960×540 before the shader on the nested scene.
 
 ### Hollow-font version
 
-`en/flying-titles-hollow.shader` is for credits written in a **hollow (outline) typeface**: only the outer line, transparent inside, like the film credits. Made for **CC Up Up And Away Inline** (Comicraft), whose thick strokes with a hollow channel leave two light lines per stroke; *Helvetica Neue Bold Outline*, *Stark Hollow* or any "Outline" font also work. The font is not included. The shader no longer computes the edge: the font's line is the Kodalith light, keeping the exact stroke. Every stroke leaves its own light line in the streak, and when the letter darkens behind the streak, the extrusion still shows through the hollow inside. It is the lightest version, ~17 reads per pixel with 8 copies. *Outline width* is replaced by **Thicken outline** (0 = the font's stroke as is) and **Outline brightness**, and the closing credits get a real blur. Solid text only shows a filled silhouette, so use the region-4 version for solid text. Same effects, timings and parameter names, and `intro-control.lua` recognizes it.
+`en/flying-titles-hollow.shader` is for writing the credits in a **hollow (outline) typeface**: only the outer line, with a transparent inside, like the one in the film credits. It is made for **CC Up Up And Away Inline** (Comicraft), whose thick strokes with a hollow channel leave two light lines per stroke; *Helvetica Neue Bold Outline*, *Stark Hollow* or any "Outline" font also work. The font is not included.
 
-### Hotkey (script)
+- The shader no longer computes the edge: the font's line is the Kodalith light. It keeps the exact stroke of the typeface, with its corners, double outlines and ornaments.
+- Each stroke leaves its own light line in the streak. When the letter darkens behind the streak, the extrusion still shows on top, because the hollow inside lets the light through.
+- The streak softens the highlights so the thick strokes do not burn to white (default exposure 3).
+- It is the lightest: ~17 reads per pixel with 8 copies (1 for the letter, 8 for the streak and 8 for the halo).
+- Instead of *Outline width* it has **Thicken outline** (0 = the font's stroke as is; raise it if the font is very thin) and **Outline brightness**. In the closing credits the letter does blur as it fades.
 
-`en/intro-control.lua` turns the filter loop off and moves Progress from 0 to 100 over the filter duration.
+If you give it solid text you will only see the filled silhouette: for solid text use the region-4 version. It has the same effects, timings and parameter names, and `intro-control.lua` recognizes it too.
+
+### Playing the sequence with a hotkey (script)
+
+`en/intro-control.lua` turns the loop off and moves the Progress from 0 to 100 over the filter's duration.
 
 1. **Tools → Scripts → +** and pick `en/intro-control.lua`.
-2. Choose your filter under **Titles filter** (if it is missing, **Refresh list**).
-3. Press **Play**, or bind **Play intro (obs-kr36)** under **Settings → Hotkeys**.
+2. In **Titles filter** pick your filter (if it is not there, **Refresh list**).
+3. Press **Play**, or bind a hotkey in **Settings → Hotkeys → Play intro (obs-kr36)**.
 
 Not affiliated with or endorsed by any film studio or comic publisher.
 
