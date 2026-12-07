@@ -1,4 +1,4 @@
-# obs-kr36
+# Schnusky KR36 for OBS
 
 *Chrome titles with open-shutter light streaks toward the camera, for OBS.*
 
